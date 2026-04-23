@@ -262,8 +262,10 @@ OpenClaw supports Anthropic's prompt caching feature for API-key auth.
 
     OpenClaw maps this to `anthropic-beta: context-1m-2025-08-07` on requests.
 
+    Supported models: `anthropic/claude-opus-4-6` and `anthropic/claude-sonnet-4-6`.
+
     <Warning>
-    Requires long-context access on your Anthropic credential. Legacy token auth (`sk-ant-oat-*`) is rejected for 1M context requests — OpenClaw logs a warning and falls back to the standard context window.
+    **Requires an Anthropic API key.** Claude CLI auth and OAuth/subscription tokens (`sk-ant-oat-*`) do not support 1M context. OpenClaw silently falls back to the standard context window and logs a warning. If you are using Claude CLI as your auth method, this param has no effect.
     </Warning>
 
   </Accordion>
